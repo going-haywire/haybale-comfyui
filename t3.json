@@ -10,13 +10,13 @@
     },
     {
       "name": "Finish merged task",
-      "command": "main=$(cd \"$(git rev-parse --path-format=absolute --git-common-dir)/..\" && pwd -P); here=$(pwd -P); [ \"$here\" = \"$main\" ] && exit 0; b=$(git branch --show-current); cd \"$main\" || exit 1; if [ -n \"$b\" ]; then python3 ../haywire-repo/dev/scripts/finish.py \"$b\"; else git worktree remove \"$here\"; fi",
+      "command": "main=$(cd \"$(git rev-parse --path-format=absolute --git-common-dir)/..\" && pwd -P); here=$(pwd -P); [ \"$here\" = \"$main\" ] && exit 0; b=$(git branch --show-current); cd \"$main\" || exit 1; if [ -n \"$b\" ]; then python3 ../haywire-repo/dev/scripts/finish.py --require-pr \"$b\"; else git worktree remove \"$here\"; fi",
       "icon": "configure",
       "runOnSettle": true
     },
     {
       "name": "Haywire studio",
-      "command": "uv run --frozen haywire studio start --browser",
+      "command": "python3 ../haywire-repo/dev/scripts/studio.py start --browser",
       "icon": "play",
       "runOnWorktreeCreate": false
     }
