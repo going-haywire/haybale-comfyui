@@ -20,7 +20,7 @@ tags = ["image", "comfyui", "diffusion", "remote"]  # filter tags in the library
 
 # Sibling haybales this library subscribes to, as MODULE names (not
 # distribution names). Required for hot-reload scope tracking.
-linked_libraries = ["haybale_image"]
+linked_libraries = ["haybale_core", "haybale_image"]
 
 # ── declared paths, relative to the project root ────────────────────────────
 # examples_path = "examples/"

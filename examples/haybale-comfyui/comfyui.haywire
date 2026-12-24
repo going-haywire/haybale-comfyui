@@ -1,0 +1,753 @@
+{
+  "format_version": 6,
+  "filestem": "comfyui",
+  "created_at": "2026-11-10T08:16:14.845577",
+  "modified_at": "2026-12-24T13:07:45.149074",
+  "requires": {
+    "haybale-comfyui": "0.0.4",
+    "haybale-core": "0.6.11",
+    "haybale-image": "0.6.11"
+  },
+  "declarations": {
+    "haybale-comfyui:node:ComfyUIWorkflowNode": {
+      "out_image": {
+        "kwargs": {
+          "description": "Haywire Output 'Image'",
+          "id": "out_image",
+          "port_type": "outlet",
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haybale-image:type:IMAGE"
+        }
+      }
+    },
+    "haybale-core:node:BeginPlayEventNode": {
+      "exec": {
+        "kwargs": {
+          "label": "Execute",
+          "id": "exec",
+          "port_type": "outlet",
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "timestamp": {
+        "kwargs": {
+          "label": "Start Time",
+          "store_strategy": 4,
+          "id": "timestamp",
+          "port_type": "outlet",
+          "order": 1,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:FLOAT"
+        }
+      }
+    },
+    "haybale-image:node:ViewImageNode": {
+      "exec": {
+        "kwargs": {
+          "label": "Execute",
+          "description": "Shows the image",
+          "id": "exec",
+          "port_type": "inlet"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "image": {
+        "kwargs": {
+          "description": "Image to show",
+          "widget_key": "haybale-image:widget:ImageViewerWidget",
+          "widget_config": {
+            "properties": {
+              "mode": "stream"
+            }
+          },
+          "id": "image",
+          "port_type": "inlet",
+          "order": 1,
+          "show_widget": "when_linked"
+        },
+        "recipe": {
+          "registry_key": "haybale-image:type:IMAGE"
+        }
+      },
+      "next": {
+        "kwargs": {
+          "label": "Next",
+          "description": "Runs after showing",
+          "id": "next",
+          "port_type": "outlet",
+          "order": 2,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "image_out": {
+        "kwargs": {
+          "label": "Image Out",
+          "description": "The same image, passed on",
+          "id": "image_out",
+          "port_type": "outlet",
+          "order": 3,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haybale-image:type:IMAGE"
+        }
+      }
+    }
+  },
+  "meta": {
+    "values": {},
+    "promoted": {}
+  },
+  "nodes": {
+    "ComfyUIWorkflowNode_5af045aa": {
+      "node_id": "ComfyUIWorkflowNode_5af045aa",
+      "registry_key": "haybale-comfyui:node:ComfyUIWorkflowNode",
+      "node_data": {
+        "ports": {
+          "out_image": {
+            "kwargs": {
+              "id": "out_image",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-image:type:IMAGE"
+            }
+          },
+          "param_prompt": {
+            "kwargs": {
+              "label": "Prompt",
+              "description": "Haywire Parameter 'Prompt' (prompt)",
+              "default": {
+                "value": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up."
+              },
+              "store_strategy": 2,
+              "id": "param_prompt",
+              "port_type": "inlet",
+              "order": 4
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:STRING"
+            },
+            "field_data": {
+              "value": "A beautifull sculpture from an alien race, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up."
+            }
+          },
+          "param_width": {
+            "kwargs": {
+              "label": "Width",
+              "description": "Haywire Parameter 'Width' (integer)",
+              "default": {
+                "value": 1024
+              },
+              "store_strategy": 2,
+              "id": "param_width",
+              "port_type": "inlet",
+              "order": 5
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 1024
+            }
+          },
+          "param_height": {
+            "kwargs": {
+              "label": "Height",
+              "description": "Haywire Parameter 'Height' (integer)",
+              "default": {
+                "value": 1024
+              },
+              "store_strategy": 2,
+              "id": "param_height",
+              "port_type": "inlet",
+              "order": 6
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 1024
+            }
+          },
+          "param_seed": {
+            "kwargs": {
+              "label": "Seed",
+              "description": "Haywire Parameter 'Seed' (integer)",
+              "store_strategy": 2,
+              "id": "param_seed",
+              "port_type": "inlet",
+              "order": 7
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 0
+            }
+          },
+          "param_lora_scale_1": {
+            "kwargs": {
+              "label": "LoRA scale 1",
+              "description": "Haywire Parameter 'LoRA scale 1' (number)",
+              "default": {
+                "value": 0.5
+              },
+              "store_strategy": 2,
+              "id": "param_lora_scale_1",
+              "port_type": "inlet",
+              "order": 8
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:FLOAT"
+            },
+            "field_data": {
+              "value": 0.5
+            }
+          },
+          "param_lora_scale_2": {
+            "kwargs": {
+              "label": "LoRA scale 2",
+              "description": "Haywire Parameter 'LoRA scale 2' (number)",
+              "store_strategy": 2,
+              "id": "param_lora_scale_2",
+              "port_type": "inlet",
+              "order": 9
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:FLOAT"
+            },
+            "field_data": {
+              "value": 0.0
+            }
+          }
+        },
+        "settings": {
+          "source": {
+            "values": {
+              "workflow": "nitrofusion2_haywire"
+            },
+            "promoted": {
+              "source.workflow": {
+                "direction": "config"
+              },
+              "source.reload": {
+                "direction": "config"
+              }
+            }
+          },
+          "progress": {
+            "values": {},
+            "promoted": {
+              "progress.main": {
+                "direction": "config"
+              }
+            }
+          }
+        },
+        "props": {
+          "values": {
+            "posX": 3640.0,
+            "posY": 3440.0,
+            "width": 297,
+            "height": 524
+          },
+          "promoted": {}
+        },
+        "store": {
+          "workflow": {
+            "60": {
+              "inputs": {
+                "filename_prefix": "NitroFusion2",
+                "images": [
+                  "57:12",
+                  0
+                ]
+              },
+              "class_type": "SaveImage",
+              "_meta": {
+                "title": "Save Image",
+                "cnr_id": "comfy-core"
+              }
+            },
+            "70": {
+              "inputs": {
+                "name": "Prompt",
+                "type": "prompt",
+                "default": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up.",
+                "min": 0,
+                "max": 1
+              },
+              "class_type": "HaywireParameter",
+              "_meta": {
+                "title": "Haywire Parameter · Prompt"
+              }
+            },
+            "71": {
+              "inputs": {
+                "name": "Width",
+                "type": "integer",
+                "default": "1024",
+                "min": 64,
+                "max": 8192
+              },
+              "class_type": "HaywireParameter",
+              "_meta": {
+                "title": "Haywire Parameter · Width"
+              }
+            },
+            "72": {
+              "inputs": {
+                "name": "Height",
+                "type": "integer",
+                "default": "1024",
+                "min": 64,
+                "max": 8192
+              },
+              "class_type": "HaywireParameter",
+              "_meta": {
+                "title": "Haywire Parameter · Height"
+              }
+            },
+            "73": {
+              "inputs": {
+                "name": "Seed",
+                "type": "integer",
+                "default": "0",
+                "min": 0,
+                "max": 9007199254740992
+              },
+              "class_type": "HaywireParameter",
+              "_meta": {
+                "title": "Haywire Parameter · Seed"
+              }
+            },
+            "74": {
+              "inputs": {
+                "name": "LoRA scale 1",
+                "type": "number",
+                "default": "0.5",
+                "min": 0,
+                "max": 1
+              },
+              "class_type": "HaywireParameter",
+              "_meta": {
+                "title": "Haywire Parameter · LoRA scale 1"
+              }
+            },
+            "75": {
+              "inputs": {
+                "name": "LoRA scale 2",
+                "type": "number",
+                "default": "0",
+                "min": 0,
+                "max": 1
+              },
+              "class_type": "HaywireParameter",
+              "_meta": {
+                "title": "Haywire Parameter · LoRA scale 2"
+              }
+            },
+            "76": {
+              "inputs": {
+                "name": "Image",
+                "images": [
+                  "57:12",
+                  0
+                ]
+              },
+              "class_type": "HaywireOutput",
+              "_meta": {
+                "title": "Haywire Output"
+              }
+            },
+            "57:1": {
+              "inputs": {
+                "unet_name": "nf2-bf16.safetensors",
+                "weight_dtype": "default"
+              },
+              "class_type": "UNETLoader",
+              "_meta": {
+                "title": "Load Diffusion Model",
+                "cnr_id": "comfy-core"
+              }
+            },
+            "57:2": {
+              "inputs": {
+                "lora_name": "nf2-dedistill-lora.safetensors",
+                "strength_model": [
+                  "74",
+                  0
+                ],
+                "model": [
+                  "57:1",
+                  0
+                ]
+              },
+              "class_type": "LoraLoaderModelOnly",
+              "_meta": {
+                "title": "De-distillation LoRA · step 1",
+                "cnr_id": "comfy-core"
+              }
+            },
+            "57:14": {
+              "inputs": {
+                "lora_name": "nf2-dedistill-lora.safetensors",
+                "strength_model": [
+                  "75",
+                  0
+                ],
+                "model": [
+                  "57:1",
+                  0
+                ]
+              },
+              "class_type": "LoraLoaderModelOnly",
+              "_meta": {
+                "title": "De-distillation LoRA · step 2",
+                "cnr_id": "comfy-core"
+              }
+            },
+            "57:3": {
+              "inputs": {
+                "shift": 6,
+                "sampling": "flow",
+                "model": [
+                  "57:14",
+                  0
+                ]
+              },
+              "class_type": "ModelSamplingAuraFlow",
+              "_meta": {
+                "title": "ModelSamplingAuraFlow",
+                "cnr_id": "comfy-core"
+              }
+            },
+            "57:4": {
+              "inputs": {
+                "shift": 6,
+                "sampling": "flow",
+                "model": [
+                  "57:2",
+                  0
+                ]
+              },
+              "class_type": "ModelSamplingAuraFlow",
+              "_meta": {
+                "title": "ModelSamplingAuraFlow",
+                "cnr_id": "comfy-core"
+              }
+            },
+            "57:5": {
+              "inputs": {
+                "clip_name": "qwen_3_4b.safetensors",
+                "type": "lumina2",
+                "device": "default"
+              },
+              "class_type": "CLIPLoader",
+              "_meta": {
+                "title": "Load CLIP",
+                "cnr_id": "comfy-core"
+              }
+            },
+            "57:6": {
+              "inputs": {
+                "text": [
+                  "70",
+                  0
+                ],
+                "clip": [
+                  "57:5",
+                  0
+                ]
+              },
+              "class_type": "CLIPTextEncode",
+              "_meta": {
+                "title": "CLIP Text Encode (Prompt)",
+                "cnr_id": "comfy-core"
+              }
+            },
+            "57:7": {
+              "inputs": {
+                "conditioning": [
+                  "57:6",
+                  0
+                ]
+              },
+              "class_type": "ConditioningZeroOut",
+              "_meta": {
+                "title": "Conditioning Zero Out",
+                "cnr_id": "comfy-core"
+              }
+            },
+            "57:8": {
+              "inputs": {
+                "vae_name": "ae.safetensors"
+              },
+              "class_type": "VAELoader",
+              "_meta": {
+                "title": "Load VAE",
+                "cnr_id": "comfy-core"
+              }
+            },
+            "57:9": {
+              "inputs": {
+                "width": [
+                  "71",
+                  0
+                ],
+                "height": [
+                  "72",
+                  0
+                ],
+                "batch_size": 1
+              },
+              "class_type": "EmptySD3LatentImage",
+              "_meta": {
+                "title": "EmptySD3LatentImage",
+                "cnr_id": "comfy-core"
+              }
+            },
+            "57:10": {
+              "inputs": {
+                "add_noise": "enable",
+                "noise_seed": [
+                  "73",
+                  0
+                ],
+                "steps": 2,
+                "cfg": 1,
+                "sampler_name": "euler",
+                "scheduler": "simple",
+                "start_at_step": 0,
+                "end_at_step": 1,
+                "return_with_leftover_noise": "enable",
+                "model": [
+                  "57:4",
+                  0
+                ],
+                "positive": [
+                  "57:6",
+                  0
+                ],
+                "negative": [
+                  "57:7",
+                  0
+                ],
+                "latent_image": [
+                  "57:9",
+                  0
+                ]
+              },
+              "class_type": "KSamplerAdvanced",
+              "_meta": {
+                "title": "Step 1 · NitroFusion2 + de-distillation LoRA",
+                "cnr_id": "comfy-core"
+              }
+            },
+            "57:11": {
+              "inputs": {
+                "add_noise": "disable",
+                "noise_seed": [
+                  "73",
+                  0
+                ],
+                "steps": 2,
+                "cfg": 1,
+                "sampler_name": "euler",
+                "scheduler": "simple",
+                "start_at_step": 1,
+                "end_at_step": 2,
+                "return_with_leftover_noise": "disable",
+                "model": [
+                  "57:3",
+                  0
+                ],
+                "positive": [
+                  "57:6",
+                  0
+                ],
+                "negative": [
+                  "57:7",
+                  0
+                ],
+                "latent_image": [
+                  "57:10",
+                  0
+                ]
+              },
+              "class_type": "KSamplerAdvanced",
+              "_meta": {
+                "title": "Step 2 · NitroFusion2",
+                "cnr_id": "comfy-core"
+              }
+            },
+            "57:12": {
+              "inputs": {
+                "samples": [
+                  "57:11",
+                  0
+                ],
+                "vae": [
+                  "57:8",
+                  0
+                ]
+              },
+              "class_type": "VAEDecode",
+              "_meta": {
+                "title": "VAE Decode",
+                "cnr_id": "comfy-core"
+              }
+            }
+          },
+          "workflow_name": "nitrofusion2_haywire"
+        }
+      }
+    },
+    "ViewImageNode_9b03540d": {
+      "node_id": "ViewImageNode_9b03540d",
+      "registry_key": "haybale-image:node:ViewImageNode",
+      "node_data": {
+        "ports": {
+          "exec": {
+            "kwargs": {
+              "id": "exec",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "image": {
+            "kwargs": {
+              "widget_config": {
+                "properties": {
+                  "mode": "still",
+                  "enlarge": 3.0,
+                  "zoom": 1.0
+                }
+              },
+              "id": "image",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-image:type:IMAGE"
+            }
+          },
+          "next": {
+            "kwargs": {
+              "id": "next",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "image_out": {
+            "kwargs": {
+              "id": "image_out",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-image:type:IMAGE"
+            }
+          }
+        },
+        "settings": {
+          "viewer": {
+            "values": {},
+            "promoted": {}
+          }
+        },
+        "props": {
+          "values": {
+            "posX": 4060.0,
+            "posY": 3180.0,
+            "width": 256,
+            "height": 379,
+            "z": 1
+          },
+          "promoted": {}
+        },
+        "store": {}
+      }
+    },
+    "BeginPlayNode_8283c8ee": {
+      "node_id": "BeginPlayNode_8283c8ee",
+      "registry_key": "haybale-core:node:BeginPlayEventNode",
+      "node_data": {
+        "ports": {
+          "exec": {
+            "kwargs": {
+              "id": "exec",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "timestamp": {
+            "kwargs": {
+              "id": "timestamp",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:FLOAT"
+            },
+            "field_data": {
+              "value": 1794296948.829637
+            }
+          }
+        },
+        "settings": {},
+        "props": {
+          "values": {
+            "posX": 3460.0,
+            "posY": 3200.0,
+            "width": 256,
+            "height": 138,
+            "z": 2
+          },
+          "promoted": {}
+        },
+        "store": {}
+      }
+    }
+  },
+  "edges": {
+    "ComfyUIWorkflowNode_5af045aa[out_image]->ViewImageNode_9b03540d[image]": {
+      "source_node_id": "ComfyUIWorkflowNode_5af045aa",
+      "outlet_port_id": "out_image",
+      "sink_node_id": "ViewImageNode_9b03540d",
+      "inlet_port_id": "image",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    },
+    "BeginPlayNode_8283c8ee[exec]->ViewImageNode_9b03540d[exec]": {
+      "source_node_id": "BeginPlayNode_8283c8ee",
+      "outlet_port_id": "exec",
+      "sink_node_id": "ViewImageNode_9b03540d",
+      "inlet_port_id": "exec",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    }
+  },
+  "variables": {},
+  "props": {
+    "values": {},
+    "promoted": {}
+  },
+  "subgraphs": {}
+}
