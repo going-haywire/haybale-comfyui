@@ -1,0 +1,99 @@
+{
+  "adapters": [],
+  "examples": {
+    "comfyui.haywire": {
+      "description": "",
+      "label": "",
+      "libraries": [
+        "haybale-comfyui",
+        "haybale-core",
+        "haybale-image"
+      ],
+      "uses": {
+        "haybale-comfyui:node:ComfyUIWorkflowNode": [
+          "out_image"
+        ],
+        "haybale-core:node:BeginPlayEventNode": [
+          "exec"
+        ],
+        "haybale-image:node:ViewImageNode": [
+          "exec",
+          "image"
+        ]
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "comfyui.haywire",
+      "size": 20808
+    }
+  ],
+  "library": "haybale-comfyui",
+  "nodes": {
+    "haybale-comfyui:node:ComfyUIWorkflowNode": {
+      "examples": [
+        "comfyui.haywire"
+      ],
+      "ports": [
+        {
+          "data_type": [
+            "haybale-image:type:IMAGE"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "out_image",
+          "type": [
+            "haybale-image:type:IMAGE"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:CHOICES"
+          ],
+          "direction": "config",
+          "hidden": false,
+          "id": "source.workflow",
+          "type": [
+            "haywire-core:type:CHOICES"
+          ],
+          "wire": null
+        },
+        {
+          "data_type": [
+            "haywire-core:type:BOOL"
+          ],
+          "direction": "config",
+          "hidden": false,
+          "id": "source.reload",
+          "type": [
+            "haywire-core:type:BOOL"
+          ],
+          "wire": null
+        },
+        {
+          "data_type": [
+            "haywire-core:type:PROGRESS"
+          ],
+          "direction": "config",
+          "hidden": false,
+          "id": "progress.main",
+          "type": [
+            "haywire-core:type:PROGRESS"
+          ],
+          "wire": null
+        }
+      ]
+    }
+  },
+  "parents": {},
+  "schema": 1,
+  "source": {
+    "examples": "examples/haybale-comfyui/",
+    "origin": "https://github.com/going-haywire/haybale-comfyui",
+    "path": "barn/haybale-comfyui",
+    "ref": "v0.0.4"
+  },
+  "version": "0.0.4"
+}
